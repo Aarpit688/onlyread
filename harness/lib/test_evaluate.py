@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from evaluate import THRESHOLDS, choose, evaluate, gray_zone
+from evaluate import choose, evaluate, gray_zone
 
 
 def row(fingerprint, label):
@@ -47,10 +47,14 @@ class EvaluateTests(unittest.TestCase):
 
     def test_nineteen_rows_from_0_05_to_0_95(self):
         table = evaluate(self.LABELS, {})
+        expected = [
+            0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,
+            0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95,
+        ]
         self.assertEqual(len(table), 19)
-        self.assertEqual([r["threshold"] for r in table], THRESHOLDS)
-        self.assertEqual(table[0]["threshold"], 0.05)
-        self.assertEqual(table[-1]["threshold"], 0.95)
+        # Spelled out rather than read from evaluate.THRESHOLDS, so a change there fails here.
+        # evaluate() rounds each threshold to two places, so they compare equal to the literals.
+        self.assertEqual([r["threshold"] for r in table], expected)
 
     def test_counts_only_gray_zone_rows(self):
         for r in evaluate(self.LABELS, {}):
